@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advance IT - Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron for tech elements, Inter for body UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      overflow-x: hidden;
+    }
+    .tech-title {
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.6), 0 0 20px rgba(6, 182, 212, 0.3);
+    }
+    /* Dynamic continuous custom marquee */
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translate3d(100%, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+    /* Slider fade transition helper */
+    .slide-img {
+      transition: opacity 0.8s ease-in-out;
+    }
+    /* Cyberpunk custom glow elements */
+    .cyber-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cyber-card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen text-slate-100 pb-12 select-none">
+
+  <!-- Background Canvas for Interactive Abstract Particle Network -->
+  <canvas id="bgCanvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+  <!-- Main Container -->
+  <div class="max-w-md mx-auto px-4 pt-6 relative z-10">
+    
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex flex-col">
+        <span class="text-xs tracking-widest text-cyan-400 font-semibold uppercase">Workspace</span>
+        <h1 class="text-2xl font-black text-cyan-500 tracking-wider tech-title">ADVANCE IT</h1>
+      </div>
+      <div class="h-10 w-10 rounded-full border border-cyan-500/30 flex items-center justify-center bg-cyan-950/40">
+        <!-- Live Loading Status Dot -->
+        <span id="syncDot" class="w-3.5 h-3.5 rounded-full bg-emerald-500 border border-slate-900 transition-colors duration-500" title="Data Connection Active"></span>
+      </div>
+    </header>
+
+    <!-- Slider Carousel Panel -->
+    <div class="relative w-full h-44 rounded-2xl overflow-hidden mb-5 border border-slate-800/80 shadow-lg bg-slate-900/40">
+      <div id="slide1" class="absolute inset-0 slide-img opacity-100">
+        <img id="img1" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe" class="w-full h-full object-cover" alt="Slide 1">
+      </div>
+      <div id="slide2" class="absolute inset-0 slide-img opacity-0">
+        <img id="img2" src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4" class="w-full h-full object-cover" alt="Slide 2">
+      </div>
+      <div id="slide3" class="absolute inset-0 slide-img opacity-0">
+        <img id="img3" src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0" class="w-full h-full object-cover" alt="Slide 3">
+      </div>
+      <!-- Slider Indicator dots -->
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-cyan-400 transition-all duration-300" id="dot0"></span>
+        <span class="dot w-1.5 h-1.5 rounded-full bg-slate-500 transition-all duration-300" id="dot1"></span>
+        <span class="dot w-1.5 h-1.5 rounded-full bg-slate-500 transition-all duration-300" id="dot2"></span>
+      </div>
+      <!-- Soft Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Scrolling Text Notice -->
+    <div class="w-full py-2 bg-cyan-950/20 border-y border-cyan-500/20 mb-6 backdrop-blur-sm flex items-center">
+      <div class="px-3 border-r border-cyan-500/30 text-xs text-cyan-400 font-bold uppercase tracking-wider flex-shrink-0">
+        Notice
+      </div>
+      <div class="marquee-container flex-grow text-xs text-slate-300 font-medium">
+        <div id="noticeText" class="marquee-content px-4">
+          Connecting to secure server... Please wait.
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Label -->
+    <div class="mb-4">
+      <h2 class="text-xs uppercase tracking-widest text-slate-400 font-semibold flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+        Interactive Main Control
+      </h2>
+    </div>
+
+    <!-- Dynamic Menu Grid -->
+    <div id="menuGrid" class="grid grid-cols-2 gap-4">
+      <!-- Google শিটের মেনুগুলো এখানে লোড হবে -->
+    </div>
+
+    <!-- Empty State Fallback -->
+    <div id="emptyState" class="hidden text-center py-12 px-6 border border-dashed border-slate-800 rounded-xl bg-slate-900/30 mt-4">
+      <p class="text-sm text-slate-400">No active menu items config loaded.</p>
+      <p class="text-xs text-cyan-500 mt-2">Create sections inside the Admin Panel.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // আপনার গুগল অ্যাপস স্ক্রিপ্ট লিঙ্ক
+    const API_URL = "https://script.google.com/macros/s/AKfycbw0231OHNhwXqi4ZeYq5s92RSaX3L9PnR6eaZuIab-MkewFy61tsOtwajMawussSQYV/exec";
+
+    // --- CANVAS BACKGROUND ANIMATION ---
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    let dots = [];
+    const maxDots = 25;
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    
+    class Dot {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.radius = Math.random() * 1.5 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.45)';
+        ctx.fill();
+      }
+    }
+    
+    for (let i = 0; i < maxDots; i++) {
+      dots.push(new Dot());
+    }
+    
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.02)';
+      ctx.lineWidth = 1;
+      const gridSize = 40;
+      for (let x = 0; x < canvas.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+      
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].update();
+        dots[i].draw();
+        
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.strokeStyle = `rgba(6, 182, 212, ${0.15 * (1 - dist / 150)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // --- CAROUSEL SLIDER CONTROLLER ---
+    let currentSlide = 0;
+    const slides = [
+      document.getElementById('slide1'),
+      document.getElementById('slide2'),
+      document.getElementById('slide3')
+    ];
+    const dotsElements = [
+      document.getElementById('dot0'),
+      document.getElementById('dot1'),
+      document.getElementById('dot2')
+    ];
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        if (i === index) {
+          slide.classList.replace('opacity-0', 'opacity-100');
+          dotsElements[i].classList.replace('bg-slate-500', 'bg-cyan-400');
+          dotsElements[i].classList.add('w-3');
+        } else {
+          slide.classList.replace('opacity-100', 'opacity-0');
+          dotsElements[i].classList.replace('bg-cyan-400', 'bg-slate-500');
+          dotsElements[i].classList.remove('w-3');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % 3;
+      showSlide(currentSlide);
+    }
+    let slideInterval = setInterval(nextSlide, 5000);
+
+    // --- GOOGLE SHEETS API INTEGRATION ---
+    async function fetchDataFromSheet() {
+      const syncDot = document.getElementById('syncDot');
+      try {
+        syncDot.classList.replace('bg-emerald-500', 'bg-yellow-500'); // লোড হওয়ার সময় হলুদ হবে
+        
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error('Network error');
+        
+        const data = await response.json();
+        
+        // স্লাইডার আপডেট
+        if (data.settings) {
+          if (data.settings.slider1) document.getElementById('img1').src = data.settings.slider1;
+          if (data.settings.slider2) document.getElementById('img2').src = data.settings.slider2;
+          if (data.settings.slider3) document.getElementById('img3').src = data.settings.slider3;
+          if (data.settings.notice) document.getElementById('noticeText').textContent = data.settings.notice;
+        }
+
+        // মেনু আইটেম আপডেট
+        const grid = document.getElementById('menuGrid');
+        const emptyState = document.getElementById('emptyState');
+        grid.innerHTML = "";
+
+        if (!data.menuItems || data.menuItems.length === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          data.menuItems.forEach(item => {
+            const a = document.createElement('a');
+            a.href = item.ref;
+            a.className = "cyber-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-3";
+            
+            const img = document.createElement('img');
+            img.src = item.icon || "https://cdn-icons-png.flaticon.com/128/10061/10061730.png";
+            img.alt = item.title;
+            img.className = "w-12 h-12 object-contain filter drop-shadow-[0_2px_8px_rgba(6,182,212,0.3)]";
+            img.onerror = () => { img.src = "https://cdn-icons-png.flaticon.com/128/10061/10061730.png"; };
+            
+            const span = document.createElement('span');
+            span.className = "text-xs font-semibold tracking-wider text-slate-200 uppercase";
+            span.textContent = item.title;
+
+            a.appendChild(img);
+            a.appendChild(span);
+            grid.appendChild(a);
+          });
+        }
+        
+        // সফল লোডের পর আবার সবুজ হবে
+        setTimeout(() => {
+          syncDot.classList.replace('bg-yellow-500', 'bg-emerald-500');
+        }, 500);
+
+      } catch (error) {
+        console.error("Data Fetch Failed:", error);
+        syncDot.classList.replace('bg-emerald-500', 'bg-rose-500'); // ইরর হলে লাল হবে
+        document.getElementById('noticeText').textContent = "Offline Mode - Checking system server connection...";
+      }
+    }
+
+    // প্রথমবার পেজ লোড হলে কল হবে
+    fetchDataFromSheet();
+
+    // প্রতি ১০ সেকেন্ড পর পর গুগল শিট থেকে রিয়েল-টাইমে আপডেট চেক করবে
+    setInterval(fetchDataFromSheet, 10000);
+
+  </script>
+</body>
+</html>
